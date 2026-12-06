@@ -3924,11 +3924,10 @@ root.innerHTML = ''
 + '<label><input type="checkbox" name="topics" value="家庭学習"> 子供が家で勉強しないこと</label>'
 + '<label><input type="checkbox" name="topics" value="料金体系"> 料金体系</label>'
 + '</div></div>'
-+ '<div class="bk-row"><div class="bk-label">ご連絡手段はお電話で宜しいですか？<span class="bk-req-badge">必須</span></div>'
-+ '<div class="bk-radiolist">'
-+ '<label><input type="radio" name="meeting" value="電話でOK" required> 電話でOK</label>'
-+ '<label><input type="radio" name="meeting" value="オンラインを希望" required> オンライン面談（Google meet）を希望</label>'
-+ '</div></div>'
++ '<div class="bk-row"><div class="bk-label">ご連絡手段</div>'
++ '<input type="hidden" name="meeting" value="電話でOK">'
++ '<div style="padding:10px 12px;border:1px solid #E5E7EB;border-radius:10px;background:#F9FAFB;font-size:13px;line-height:1.7;color:#111827;"><strong>お電話</strong>（約30分）<br><span style="font-size:12px;color:#6B7280;">ご予約の日時に、担当よりお電話いたします。</span></div>'
++ '</div>'
 + '<div class="bk-row"><div class="bk-label">当社代表佐野への伝言（あれば）</div><textarea class="bk-textarea" name="note" placeholder="ご希望や事前共有事項など"></textarea></div>'
 + '<button class="bk-slot-cta" type="submit"><span class="btn-label">送信</span></button>'
 + '</form>'
@@ -4122,7 +4121,7 @@ res.innerHTML='<div class="bk-error">送信に失敗しました：'+String(err)
 
 const CAL_LIMIT=5000, CAL_DAYS_AHEAD=365;
 function getCalDays(){return window.innerWidth<=640?3:5;}
-const CAL_TIME_LABELS=buildTimes('10:00','22:00',60);
+const CAL_TIME_LABELS=buildTimes('10:00','23:00',60);
 let allSlots=[], calOffset=0;
 function buildTimes(startHHMM,endHHMM,stepMin){const[sh,sm]=startHHMM.split(':').map(Number);const[eh,em]=endHHMM.split(':').map(Number);const times=[];let t=sh*60+sm;const end=eh*60+em;while(t<end){const hh=Math.floor(t/60),mm=t%60;times.push(pad2(hh)+':'+pad2(mm));t+=stepMin;}return times;}
 function pad2(n){return('0'+n).slice(-2);}
