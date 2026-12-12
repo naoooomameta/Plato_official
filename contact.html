@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>お問い合わせ | プラトン 文系の大学受験専門塾</title>
-<meta name="description" content="文系の大学受験専門塾プラトンへのお問い合わせ。受講料・コースの選び方・お試しコース・資料のご請求（メールでお送りします）など、どんなことでもお気軽にお問い合わせください。">
+<meta name="description" content="文系の大学受験専門塾プラトンへのお問い合わせ。コースの選び方・お試しコース・資料のご請求（メールでお送りします）など、どんなことでもお気軽にお問い合わせください。">
 <meta property="og:title" content="お問い合わせ | プラトン 文系の大学受験専門塾">
-<meta property="og:description" content="受講料・コース・お試しコース・資料のご請求など、どんなことでもお気軽にお問い合わせください。">
+<meta property="og:description" content="コース・お試しコース・資料のご請求など、どんなことでもお気軽にお問い合わせください。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plato-humanities.com/contact">
 <link rel="canonical" href="https://plato-humanities.com/contact">
@@ -268,7 +268,7 @@ fieldset.error .inq-kinds label{border-color:#e7b4ae;}
     <a href="index.html" class="back-link">← トップページへ戻る</a>
     <div class="page-eyebrow">Contact</div>
     <h1>お問い合わせ</h1>
-    <p>受講料・コース・お試しコース・資料のご請求など、どんなことでもお気軽にお問い合わせください。入塾の強制は一切ありません。</p>
+    <p>コース・お試しコース・資料のご請求など、どんなことでもお気軽にお問い合わせください。入塾の強制は一切ありません。</p>
   </div>
 </section>
 
@@ -281,13 +281,13 @@ fieldset.error .inq-kinds label{border-color:#e7b4ae;}
         <a class="inq-choice inq-choice--book" data-handoff href="index.html#contact">
           <span class="inq-choice-tag">日時まで決まる</span>
           <strong>無料学習相談を予約する</strong>
-          <span class="inq-choice-desc">送信後、空いている日時をその場で選んで面談を予約できます。受講料もこの場でご案内します。</span>
+          <span class="inq-choice-desc">送信後、空いている日時をその場で選んで面談を予約できます。</span>
           <span class="inq-choice-go">予約フォームへ進む →</span>
         </a>
         <a class="inq-choice inq-choice--ask" href="#inquiryForm">
           <span class="inq-choice-tag">予約なしでOK</span>
           <strong>質問・資料請求だけする</strong>
-          <span class="inq-choice-desc">受講料・コース・資料のご請求など。このページのフォームからお送りいただけます。</span>
+          <span class="inq-choice-desc">コース・資料のご請求など。このページのフォームからお送りいただけます。</span>
           <span class="inq-choice-go">下のフォームに入力する ↓</span>
         </a>
       </div>
@@ -407,7 +407,7 @@ fieldset.error .inq-kinds label{border-color:#e7b4ae;}
 
         <div class="form-group">
           <label class="fl" for="inqMessage">ご質問・ご要望など<span class="opt">任意</span></label>
-          <textarea id="inqMessage" rows="5" placeholder="受講料について、コースの選び方について、現在の学習状況についてなど、お気軽にご記入ください。"></textarea>
+          <textarea id="inqMessage" rows="5" placeholder="コースの選び方について、現在の学習状況についてなど、お気軽にご記入ください。"></textarea>
         </div>
 
         <div class="inq-hp" aria-hidden="true"><label for="inqWebsite">ウェブサイト</label><input type="text" id="inqWebsite" tabindex="-1" autocomplete="off"></div>
@@ -440,7 +440,7 @@ fieldset.error .inq-kinds label{border-color:#e7b4ae;}
   var kindBooking = document.getElementById('kindBooking');
   var sending = false;
 
-  // トップのCTA（受講料・資料請求・コース相談）から来た場合、該当するお問い合わせ内容を初期選択する
+  // トップのCTA（資料請求・コース相談）から来た場合、該当するお問い合わせ内容を初期選択する
   setTimeout(function(){
     try {
       var map = { doc: '資料をメールで受け取りたい', course: 'どのコースが合うか知りたい', trial: 'お試しコースを受けたい' };
