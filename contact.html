@@ -300,7 +300,6 @@ fieldset.error .inq-kinds label{border-color:#e7b4ae;}
         <fieldset id="kindsField">
           <legend>お問い合わせ内容（複数選択可）<span class="req">必須</span></legend>
           <div class="inq-kinds">
-            <label><input type="checkbox" name="kinds" value="受講料を知りたい">受講料を知りたい</label>
             <label><input type="checkbox" name="kinds" value="資料をメールで受け取りたい" id="kindDoc">資料をメールで受け取りたい</label>
             <label><input type="checkbox" name="kinds" value="どのコースが合うか知りたい">どのコースが合うか知りたい</label>
             <label><input type="checkbox" name="kinds" value="お試しコースを受けたい">お試しコース（¥3,980）を受けたい</label>
@@ -444,7 +443,7 @@ fieldset.error .inq-kinds label{border-color:#e7b4ae;}
   // トップのCTA（受講料・資料請求・コース相談）から来た場合、該当するお問い合わせ内容を初期選択する
   setTimeout(function(){
     try {
-      var map = { fee: '受講料を知りたい', doc: '資料をメールで受け取りたい', course: 'どのコースが合うか知りたい', trial: 'お試しコースを受けたい' };
+      var map = { doc: '資料をメールで受け取りたい', course: 'どのコースが合うか知りたい', trial: 'お試しコースを受けたい' };
       var want = map[new URLSearchParams(location.search).get('kind')];
       if (!want) return;
       Array.prototype.forEach.call(form.querySelectorAll('input[name="kinds"]'), function(i){ if (i.value === want && !i.checked) i.click(); });
