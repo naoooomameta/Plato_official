@@ -474,6 +474,11 @@ section{padding:64px 4vw;}
   border-top:1.5px dashed var(--bdr);
   padding-top:.9rem;margin:.2rem 0 .7rem;
 }
+.cl-freq{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.1rem;}
+.cl-freq div{border:1.5px solid var(--bdr);background:var(--cream);border-radius:10px;padding:.6rem .5rem;text-align:center;}
+.cl-freq small{display:block;font-size:.64rem;font-weight:700;color:var(--txt3);letter-spacing:.04em;margin-bottom:.25rem;}
+.cl-freq b{display:block;font-family:"Kaisei Opti",serif;font-size:.92rem;color:var(--red);line-height:1.4;}
+.cn-sub{display:block;font-size:.82rem;font-weight:700;opacity:.92;margin-top:.15rem;}
 .cl-included{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem;}
 .cl-included li{
   display:flex;align-items:flex-start;gap:.5rem;
@@ -2165,8 +2170,8 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
   <!-- 3つの指導コース -->
   <div id="course-lineup" class="course-lineup">
     <div class="course-lineup-head reveal">
-      <h3 class="course-lineup-ttl">学年・目的に合わせて選べる<span style="color:var(--red);">3つの指導コース</span></h3>
-      <p class="course-lineup-sub">生徒一人ひとりの学習状況に合わせて、最適なコースを無料相談でご提案します。</p>
+      <h3 class="course-lineup-ttl">目標と学習状況に合わせて選べる<span style="color:var(--red);">3つの指導コース</span></h3>
+      <p class="course-lineup-sub">現在の学力・志望校・学習状況に応じて、最適なコースを無料相談でご提案します。</p>
     </div>
 
     <!-- 全コース共通 -->
@@ -2175,9 +2180,8 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
       <span class="course-common-txt">すべてのコースに、以下すべてが含まれます</span>
       <div class="course-common-tags">
         <span>全科目対応</span>
-        <span>毎日課題（管理）</span>
-        <span>LINE質問対応</span>
-        <span>三者面談</span>
+        <span>課題量に上限なし</span>
+        <span>随時の学習指導（チャット・電話・臨時オンライン）</span>
       </div>
     </div>
 
@@ -2185,17 +2189,21 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
       <!-- 大学受験準備コース -->
       <div class="ccard reveal d1">
         <div class="chd">
-          <span class="cg">中学生・高校1年生</span>
+          <span class="cg">COURSE 01</span>
           <div class="cn">大学受験準備コース</div>
         </div>
         <div class="cbd">
-          <p class="cdesc">本格的な受験勉強を始める前に、基礎学力と毎日の学習習慣を身につけるコース。毎日課題で学習リズムをつくり、大学受験に向けた土台を固めます。</p>
-          <div class="cl-divider">このコースに含まれるもの</div>
+          <p class="cdesc">大学受験に向けた、確かな土台をつくるコース。毎日の学習習慣を身につけ、基礎学力を育てます。学校の学習や定期テスト対策にも対応しながら、計画的に大学受験の準備を進めます。</p>
+          <div class="cl-freq">
+            <div><small>定期オンライン個別指導</small><b>月2回／週1回／週2回</b></div>
+            <div><small>毎日課題</small><b>週5回</b></div>
+          </div>
+          <div class="cl-divider">主な指導内容</div>
           <ul class="cl-included">
-            <li><i data-lucide="check"></i><span>オンライン個別指導（60分／回）</span></li>
-            <li><i data-lucide="check"></i><span>自学自習トレーニング</span></li>
-            <li><i data-lucide="check"></i><span>毎日課題（管理）</span></li>
-            <li><i data-lucide="check"></i><span>LINE質問対応（無制限）</span></li>
+            <li><i data-lucide="check"></i><span>学習習慣の形成・基礎学力の構築</span></li>
+            <li><i data-lucide="check"></i><span>学校の学習・定期テスト対策</span></li>
+            <li><i data-lucide="check"></i><span>苦手科目・苦手分野の克服</span></li>
+            <li><i data-lucide="check"></i><span>毎日課題による学習管理</span></li>
           </ul>
         </div>
       </div>
@@ -2203,58 +2211,57 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
       <!-- 合格戦略プログラム -->
       <div class="ccard recommended reveal d2">
         <div class="chd">
-          <span class="cg">高校2年生・高校3年生</span>
+          <span class="cg">COURSE 02</span>
           <div class="cn">合格戦略プログラム</div>
         </div>
         <div class="cbd">
-          <p class="cdesc">志望校から逆算した受験戦略と毎日の学習管理で、志望校合格まで伴走する当塾のメインプログラム。個別指導に加えて、受験全体をトータルでサポートします。</p>
-          <div class="ctags">
-            <span class="ctag">合格ロードマップ</span>
-            <span class="ctag">受験戦略面談</span>
-            <span class="ctag">模試分析</span>
-            <span class="ctag">実力診断テスト</span>
+          <p class="cdesc">志望校合格から逆算した、総合的な大学受験対策。現在の学力を分析し、オンライン個別指導・毎日課題・学力診断を一体化した、プラトンのメインプログラムです。</p>
+          <div class="cl-freq">
+            <div><small>定期オンライン個別指導</small><b>月2回／週1回／週2回</b></div>
+            <div><small>毎日課題</small><b>週5回</b></div>
           </div>
-          <div class="cl-divider">このコースに含まれるもの</div>
+          <div class="cl-divider">主な指導内容</div>
           <ul class="cl-included">
-            <li><i data-lucide="check"></i><span>オンライン個別指導（60分／回）</span></li>
-            <li><i data-lucide="check"></i><span>自学自習トレーニング</span></li>
-            <li><i data-lucide="check"></i><span>毎日課題（管理）</span></li>
-            <li><i data-lucide="check"></i><span>合格ロードマップ作成</span></li>
-            <li><i data-lucide="check"></i><span>受験戦略面談</span></li>
-            <li><i data-lucide="check"></i><span>模試分析</span></li>
-            <li><i data-lucide="check"></i><span>実力診断テスト</span></li>
-            <li><i data-lucide="check"></i><span>LINE質問対応（無制限）</span></li>
+            <li><i data-lucide="check"></i><span>完全1対1のオンライン個別指導</span></li>
+            <li><i data-lucide="check"></i><span>毎日課題による全科目の学習管理</span></li>
+            <li><i data-lucide="check"></i><span>毎月の学力診断・成績分析</span></li>
+            <li><i data-lucide="check"></i><span>志望校別合格ロードマップ</span></li>
+            <li><i data-lucide="check"></i><span>学習カウンセリング</span></li>
+            <li><i data-lucide="check"></i><span>専門的な受験戦略（志望校・併願校の選定、入試方式の提案）</span></li>
           </ul>
         </div>
       </div>
 
-      <!-- 合格戦略サポート -->
+      <!-- ミニマムコース（合格戦略サポート） -->
       <div class="ccard reveal d3">
         <div class="chd">
-          <span class="cg">受験生向け</span>
-          <div class="cn">合格戦略サポート</div>
+          <span class="cg">COURSE 03</span>
+          <div class="cn">ミニマムコース<span class="cn-sub">（合格戦略サポート）</span></div>
         </div>
         <div class="cbd">
-          <p class="cdesc">個別指導（授業）は行わず、毎日課題による学習管理と受験戦略のサポートに特化したプラン。志望校選びや参考書の進め方など、「何を・どう進めるか」を専門的にサポートします。</p>
-          <div class="cl-divider">このコースに含まれるもの</div>
+          <p class="cdesc">プラトンで最もミニマムで受講しやすいコース。大学受験準備コースをベースに指導頻度を抑え、無理なく学習習慣の形成や基礎学力の向上を目指します。</p>
+          <div class="cl-freq">
+            <div><small>定期オンライン指導</small><b>月2回</b></div>
+            <div><small>毎日課題</small><b>週3回</b></div>
+          </div>
+          <div class="cl-divider">主な指導内容</div>
           <ul class="cl-included">
-            <li><i data-lucide="check"></i><span>毎日課題（管理）</span></li>
-            <li><i data-lucide="check"></i><span>合格ロードマップ作成</span></li>
-            <li><i data-lucide="check"></i><span>受験戦略面談</span></li>
-            <li><i data-lucide="check"></i><span>模試分析・学習計画の提案</span></li>
-            <li><i data-lucide="check"></i><span>LINE質問対応</span></li>
+            <li><i data-lucide="check"></i><span>大学受験準備コースのミニマム版</span></li>
+            <li><i data-lucide="check"></i><span>学習習慣の形成・基礎学力の構築</span></li>
+            <li><i data-lucide="check"></i><span>学校の学習・定期テスト対策</span></li>
+            <li><i data-lucide="check"></i><span>日々の質問・学習相談</span></li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="course-lineup-link">
-      <p class="course-lineup-link-ttl">「自学自習トレーニング」と「毎日課題」の関係</p>
-      <p>「自学自習トレーニング」と「毎日課題」は、それぞれ独立したものではなく、<strong>連動した学習サポートの仕組み</strong>です。</p>
-      <p>「自学自習トレーニング」で日々の学習習慣を身につけ、「毎日課題」で実際に取り組む内容を明確にし、課題の提出やLINEでの質問対応を通じて、継続的な学習をサポートします。</p>
+      <p class="course-lineup-link-ttl">定期オンライン指導とは別に、随時の学習指導にも対応</p>
+      <p>毎日課題や学校の学習で分からないことが出てきたときは、<strong>チャット・電話・臨時オンライン指導</strong>で質問・相談ができます。臨時オンライン指導は、定期オンライン指導とは別枠で実施します。</p>
+      <p>月2回のオンライン指導は、<strong>60分×月2回</strong>または<strong>30分×月4回</strong>（どちらも月間合計120分）から、学習内容やご要望に応じて調整できます。</p>
     </div>
 
-    <p class="course-lineup-annotation">※毎日課題の学習状況等によって、受験戦略面談・三者面談（保護者・生徒・講師）の実施頻度は変わります。</p>
+    <p class="course-lineup-annotation">※指導内容は受講コース・学習状況に応じて異なります。随時の学習指導の対応方法・実施日時は、学習内容や講師の稼働状況などに応じて調整します。</p>
 
     <p class="course-lineup-note">どのコースが合うか迷う場合も、無料相談で学習状況をお伺いしたうえでご提案します。<br><a href="#contact" style="color:var(--red);font-weight:700;text-decoration:underline;">無料相談はこちら →</a></p>
     <div class="course-inquiry-links" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:1rem;">
