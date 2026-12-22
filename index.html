@@ -3693,7 +3693,18 @@ const API_URL_ALL = (limit, days) => `${API_BASE}?limit=${limit}&daysAhead=${day
 const WEBHOOK_URL = API_BASE;
 const LOGO_SRC = 'https://storage.googleapis.com/studio-design-asset-files/projects/6kq952mXqp/s-320x320_webp_08673985-fd2e-4d68-ac2b-1820afc5c14d.webp';
 const POWERED_LOGO = 'https://storage.googleapis.com/studio-design-asset-files/projects/6kq952mXqp/s-500x500_webp_2dbd9f85-0a83-498d-9d9a-7a2fb244e618.png';
+const LEAD_API_URL = 'https://script.google.com/macros/s/AKfycby6J6TGQBcflPglhiga39ygn_NgtfGquYqzP-_fP6M-_BioD3qUJkIQM9hGqT8TlrGq/exec';
 const root = document.getElementById('booking-root');
+let _leadFetched = false;
+async function prefillFromSheet(){if (_leadFetched) return;try{const url = LEAD_API_URL + (LEAD_API_URL.includes('?') ? '&' : '?') + 'mode=last&_ts=' + Date.now();
+const r = await fetch(url, { cache:'no-store'});
+const j = await r.json();
+if (j && j.ok){
+const nm = root.querySelector('#qaForm [name="name"]');
+const em = root.querySelector('#qaForm [name="email"]');
+if (nm && j.name) nm.value = j.name;
+if (em && j.email) em.value = j.email;
+_leadFetched = true;}}catch(e){ }}
 root.innerHTML = ''
 + '<style>'
 + '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap");'
@@ -3899,8 +3910,8 @@ root.innerHTML = ''
 + '<div class="bk-body">'
 + '<div id="bk-selBadge" class="bk-badge" style="display:none">\u{1F4C5} <span class="dt"></span> <span class="tm"></span></div>'
 + '<form id="bk-qaForm" class="bk-form">'
-+ '<div class="bk-row bk-row-name"><div class="bk-label">お名前<span class="bk-req-badge">必須</span></div><input class="bk-input" type="text" name="name" placeholder="山田 太郎" required autocomplete="name"></div>'
-+ '<div class="bk-row bk-row-email"><div class="bk-label">メールアドレス<span class="bk-req-badge">必須</span></div><input class="bk-input" type="email" name="email" placeholder="you@example.com" required autocomplete="email"></div>'
++ '<div class="bk-row bk-row-name"><div class="bk-label">お名前<span class="bk-req-badge">必須</span></div><input class="bk-input" type="text" name="name" placeholder="山田 太郎"></div>'
++ '<div class="bk-row bk-row-email"><div class="bk-label">メールアドレス<span class="bk-req-badge">必須</span></div><input class="bk-input" type="email" name="email" placeholder="you@example.com"></div>'
 + '<div class="bk-row"><div class="bk-label">当日特に聞きたいことを教えて下さい（複数選択可）<span class="bk-req-badge">必須</span></div>'
 + '<div class="bk-checklist">'
 + '<label><input type="checkbox" name="topics" value="当塾の詳細"> 当塾の詳細</label>'
@@ -4057,6 +4068,7 @@ li.addEventListener('click', function(){
 sessionStorage.setItem('selectedSlot', JSON.stringify(s));
 var badge = $('#bk-selBadge');
 if(badge){badge.style.display='inline-flex';badge.querySelector('.dt').textContent=s.dateLabel;badge.querySelector('.tm').textContent=s.timeLabel;}
+prefillFromSheet();
 bkOpenB();});
 ul.appendChild(li);});})
 .catch(function(err){
@@ -4082,8 +4094,6 @@ if(!slotStr){res.innerHTML='<div class="bk-error">日程が選択されていま
 var slot=JSON.parse(slotStr);
 var fd=new FormData(e.target);
 var body={name:fd.get('name'),email:fd.get('email'),meeting:fd.get('meeting')||'',topics:fd.getAll('topics')||[],note:fd.get('note')||'',slot:slot};
-body.name=String(body.name||'').trim();body.email=String(body.email||'').trim();
-if(!body.name||!body.email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){res.innerHTML='<div class="bk-error">お名前とメールアドレス（正しい形式）をご自身で入力してください。</div>';return;}
 if(body.topics.length===0){res.innerHTML='<div class="bk-error">「当日特に聞きたいこと」を1つ以上選択してください。</div>';return;}
 var btn=e.submitter||$('#bk-qaForm .bk-slot-cta');
 if(btn&&btn.querySelector&&btn.querySelector('.bk-btn-spinner'))return;
@@ -4140,7 +4150,7 @@ const s=JSON.parse(decodeURIComponent(btn.getAttribute('data-slot')));
 sessionStorage.setItem('selectedSlot',JSON.stringify(s));
 const badge=$('#bk-selBadge');
 if(badge){badge.style.display='inline-flex';badge.querySelector('.dt').textContent=s.dateLabel;badge.querySelector('.tm').textContent=s.timeLabel;}
-bkOpenB();});});}
+prefillFromSheet();bkOpenB();});});}
 
 function bindCalNav(){
 const prev=$('#bk-calPrev'),next=$('#bk-calNext');
