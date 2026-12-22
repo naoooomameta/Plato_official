@@ -1903,18 +1903,7 @@ const API_URL_ALL = (limit, days) => `${API_BASE}?limit=${limit}&daysAhead=${day
 const WEBHOOK_URL = API_BASE;
 const LOGO_SRC = 'https://storage.googleapis.com/studio-design-asset-files/projects/6kq952mXqp/s-320x320_webp_08673985-fd2e-4d68-ac2b-1820afc5c14d.webp';
 const POWERED_LOGO = 'https://storage.googleapis.com/studio-design-asset-files/projects/6kq952mXqp/s-500x500_webp_2dbd9f85-0a83-498d-9d9a-7a2fb244e618.png';
-const LEAD_API_URL = 'https://script.google.com/macros/s/AKfycby6J6TGQBcflPglhiga39ygn_NgtfGquYqzP-_fP6M-_BioD3qUJkIQM9hGqT8TlrGq/exec';
 const root = document.getElementById('booking-root');
-let _leadFetched = false;
-async function prefillFromSheet(){if (_leadFetched) return;try{const url = LEAD_API_URL + (LEAD_API_URL.includes('?') ? '&' : '?') + 'mode=last&_ts=' + Date.now();
-const r = await fetch(url, { cache:'no-store'});
-const j = await r.json();
-if (j && j.ok){
-const nm = root.querySelector('#qaForm [name="name"]');
-const em = root.querySelector('#qaForm [name="email"]');
-if (nm && j.name) nm.value = j.name;
-if (em && j.email) em.value = j.email;
-_leadFetched = true;}}catch(e){ }}
 root.innerHTML = ''
 + '<style>'
 + '@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap");'
@@ -2205,6 +2194,15 @@ function _bkApplyMobileLayout(){
   if (slotWrap) slotWrap.style.cssText = 'font-family:inherit;width:100%;max-width:100%;margin:0;padding:4px 0 0;box-sizing:border-box;';
   if (slotCta) slotCta.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;height:48px;margin:10px 0 0;border:1px solid #3B82F6;border-radius:10px;background:#3B82F6;color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-align:center;box-sizing:border-box;';
 }
+/* 名前・メール欄：問い合わせフォームから引き継げた(有効な)ときは非表示のまま。空・不正なら表示して入力してもらう。隠れた欄にrequiredは付けない */
+function bkSyncLeadRows(force){
+  var nm=root.querySelector('#bk-qaForm [name="name"]'), em=root.querySelector('#bk-qaForm [name="email"]');
+  if(!nm||!em) return;
+  var ok=!force && nm.value.trim() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
+  if(ok) return;
+  ['.bk-row-name','.bk-row-email'].forEach(function(s){var r=root.querySelector('#bk-qaForm '+s); if(r) r.style.display='block';});
+  nm.required=true; em.required=true;
+}
 function bkOpenA(){
   ov.style.display='block'; modalA.style.display='flex'; modalB.style.display='none'; modalC.style.display='none'; modalD.style.display='none'; document.body.style.overflow='hidden';
   _bkApplyMobileLayout();
@@ -2213,9 +2211,10 @@ function bkOpenA(){
   var em = root.querySelector('#bk-qaForm [name="email"]');
   if (nm && window.__contactName)  nm.value = window.__contactName;
   if (em && window.__contactEmail) em.value = window.__contactEmail;
+  bkSyncLeadRows();
 }
 window.addEventListener('resize', function(){ if (modalA.style.display === 'flex') _bkApplyMobileLayout(); });
-function bkOpenB(){ ov.style.display='block'; modalA.style.display='none'; modalB.style.display='flex'; modalC.style.display='none'; modalD.style.display='none';}
+function bkOpenB(){ bkSyncLeadRows(); ov.style.display='block'; modalA.style.display='none'; modalB.style.display='flex'; modalC.style.display='none'; modalD.style.display='none';}
 function bkOpenC(){ ov.style.display='block'; modalA.style.display='none'; modalB.style.display='none'; modalC.style.display='flex'; modalD.style.display='none';}
 function bkOpenD(){ ov.style.display='block'; modalA.style.display='none'; modalB.style.display='none'; modalC.style.display='none'; modalD.style.display='flex';}
 function bkCloseAll(){ ov.style.display='none'; modalA.style.display='none'; modalB.style.display='none'; modalC.style.display='none'; modalD.style.display='none'; document.body.style.overflow='';}
@@ -2268,7 +2267,6 @@ li.addEventListener('click', function(){
 sessionStorage.setItem('selectedSlot', JSON.stringify(s));
 var badge = $('#bk-selBadge');
 if(badge){badge.style.display='inline-flex';badge.querySelector('.dt').textContent=s.dateLabel;badge.querySelector('.tm').textContent=s.timeLabel;}
-prefillFromSheet();
 bkOpenB();});
 ul.appendChild(li);});})
 .catch(function(err){
@@ -2294,6 +2292,8 @@ if(!slotStr){res.innerHTML='<div class="bk-error">日程が選択されていま
 var slot=JSON.parse(slotStr);
 var fd=new FormData(e.target);
 var body={name:fd.get('name'),email:fd.get('email'),meeting:fd.get('meeting')||'',topics:fd.getAll('topics')||[],note:fd.get('note')||'',slot:slot};
+body.name=String(body.name||'').trim();body.email=String(body.email||'').trim();
+if(!body.name||!body.email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){bkSyncLeadRows(true);res.innerHTML='<div class="bk-error">お名前とメールアドレス（正しい形式）をご自身で入力してください。</div>';return;}
 if(body.topics.length===0){res.innerHTML='<div class="bk-error">「当日特に聞きたいこと」を1つ以上選択してください。</div>';return;}
 var btn=e.submitter||$('#bk-qaForm .bk-slot-cta');
 if(btn&&btn.querySelector&&btn.querySelector('.bk-btn-spinner'))return;
@@ -2351,7 +2351,7 @@ const s=JSON.parse(decodeURIComponent(btn.getAttribute('data-slot')));
 sessionStorage.setItem('selectedSlot',JSON.stringify(s));
 const badge=$('#bk-selBadge');
 if(badge){badge.style.display='inline-flex';badge.querySelector('.dt').textContent=s.dateLabel;badge.querySelector('.tm').textContent=s.timeLabel;}
-prefillFromSheet();bkOpenB();});});}
+bkOpenB();});});}
 
 function bindCalNav(){
 const prev=$('#bk-calPrev'),next=$('#bk-calNext');
