@@ -180,6 +180,39 @@ nav{background:var(--red);}
   width:100%;
   height:auto;
 }
+
+/* ===== HERO SLIDER（ガリレオ構成） ===== */
+.hs{position:relative;max-width:1440px;margin:0 auto;aspect-ratio:3/1;overflow:hidden;background:var(--pale);}
+.hs-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none;}
+.hs-slide.on{opacity:1;pointer-events:auto;}
+.hs-slide picture,.hs-slide img{display:block;width:100%;height:100%;}
+.hs-slide img{object-fit:cover;}
+.hs-dots{display:flex;justify-content:center;gap:10px;padding:12px 0 4px;background:#fff;}
+.hs-dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--bdr);cursor:pointer;padding:0;}
+.hs-dots button.on{background:var(--red);}
+@media(max-width:768px){.hs{aspect-ratio:2.03/1;}}
+@media(prefers-reduced-motion:reduce){.hs-slide{transition:none;}}
+/* 括弧つき見出し・先輩の声ピル・相談カード */
+.gl-lead{background:#fff;padding:28px 4vw 8px;}
+.gl-bracket{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:30px 28px;}
+.gl-bracket:before,.gl-bracket:after{content:"";position:absolute;top:0;bottom:0;width:22px;border:3px solid var(--red);}
+.gl-bracket:before{left:0;border-right:0;}.gl-bracket:after{right:0;border-left:0;}
+.gl-bracket p{font-size:1.05rem;color:var(--red);font-weight:700;}
+.gl-bracket h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:1.7rem;line-height:1.5;color:var(--dark);margin:4px 0;}
+.gl-bracket h2 span{background:linear-gradient(transparent 62%,#ecc9d3 62%);}
+.gl-bracket .gl-ach{color:#8a6a14;font-weight:700;font-size:1.05rem;}
+.gl-bracket .gl-ach b{color:var(--red);font-size:1.3em;}
+.gl-pill{display:block;width:max-content;max-width:92%;margin:22px auto 8px;background:var(--red);color:#fff;font-weight:700;font-size:1.05rem;padding:12px 34px;border-radius:40px;text-align:center;}
+.gl-pill:hover{background:var(--dark);}
+.gl-consult{background:var(--cream);padding:28px 4vw 36px;}
+.gl-card{max-width:960px;margin:0 auto;background:#fff;border:2px solid var(--pale);border-radius:14px;box-shadow:var(--sh);padding:28px 24px;text-align:center;}
+.gl-card h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:1.5rem;color:var(--red);}
+.gl-card p{font-size:.85rem;color:var(--txt2);margin:4px 0 18px;}
+.gl-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.gl-tile{background:var(--pale);border-bottom:4px solid var(--red);border-radius:10px;padding:18px 8px;font-weight:700;color:var(--red);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s;}
+.gl-tile:hover{transform:translateY(-2px);}
+.gl-tile svg{width:30px;height:30px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+@media(max-width:768px){.gl-bracket h2{font-size:1.2rem;}.gl-bracket p{font-size:.85rem;}.gl-bracket .gl-ach{font-size:.76rem;}.gl-pill{font-size:.78rem;padding:11px 14px;}.gl-tiles{grid-template-columns:1fr;}.gl-card h2{font-size:1.25rem;}}
 .visually-hidden{
   position:absolute;width:1px;height:1px;
   padding:0;margin:-1px;overflow:hidden;
@@ -2030,15 +2063,44 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
 <!-- ===== HERO ===== -->
 <section id="hero" aria-label="プラトン - 文系の大学受験専門塾。毎日課題で合格まで管理する。">
   <h1 class="visually-hidden">プラトン｜文系の大学受験専門塾 - 毎日課題で合格まで管理する</h1>
-  <picture>
-    <source media="(max-width:768px)" type="image/webp" srcset="img/fv-sp.webp">
-    <source media="(max-width:768px)" srcset="img/fv-sp.png">
-    <source type="image/webp" srcset="img/fv-pc.webp">
-    <img src="img/fv-pc.png"
-         alt="プラトン 文系の大学受験専門塾 - 毎日課題で合格まで管理する"
-         fetchpriority="high" decoding="async">
-  </picture>
+  <div class="hs" id="hs" aria-roledescription="carousel" aria-label="プラトンの特長">
+    <div class="hs-slide on"><picture><source media="(max-width:768px)" srcset="img/slider-a-sp.jpg"><img src="img/slider-a-pc.jpg" alt="毎日課題で、合格まで管理する。文系受験生の自宅学習を習慣化し、志望校合格まで伴走します。" width="1800" height="600" fetchpriority="high" decoding="async"></picture></div>
+    <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-b-sp.jpg"><img src="img/slider-b-pc.jpg" alt="文系の合格を、最短距離で。一橋・北大・早稲田・上智を目指す文系受験生のための、毎日課題×個別指導。" width="1800" height="600" loading="lazy" decoding="async"></picture></div>
+    <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-c-sp.jpg"><img src="img/slider-c-pc.jpg" alt="どこにいても、文系の個別指導。全国対応のオンライン指導で、自宅学習まで一人ひとりに最適化します。" width="1800" height="600" loading="lazy" decoding="async"></picture></div>
+    <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-d-sp.jpg"><img src="img/slider-d-pc.jpg" alt="家で勉強できない受験生を、変える。塾に行くだけで終わらせない。毎日の家庭学習を徹底管理します。" width="1800" height="600" loading="lazy" decoding="async"></picture></div>
+  </div>
+  <div class="hs-dots" id="hsDots" aria-hidden="true"><button class="on" tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button><button tabindex="-1"></button></div>
+  <script>
+  (function(){var s=document.querySelectorAll('#hs .hs-slide'),d=document.querySelectorAll('#hsDots button'),k=0,t;
+  function go(n){s[k].classList.remove('on');d[k].classList.remove('on');k=(n+s.length)%s.length;s[k].classList.add('on');d[k].classList.add('on');}
+  function start(){t=setInterval(function(){go(k+1);},4500);}
+  d.forEach(function(b,i){b.addEventListener('click',function(){clearInterval(t);go(i);});});
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))start();})();
+  </script>
 </section>
+
+<!-- ===== GALILEO構成：囲み見出し／先輩の声ピル ===== -->
+<div class="gl-lead">
+  <div class="gl-bracket">
+    <p>文系受験生の「家での勉強」を変える</p>
+    <h2><span>毎日課題×個別指導の文系専門塾</span></h2>
+    <div class="gl-ach">指導歴<b>7年</b>／累計<b>200名</b>を指導／志望校合格へ伴走</div>
+  </div>
+  <a class="gl-pill" href="#voices">プラトンで志望校に合格した先輩の声をご紹介！</a>
+</div>
+
+<!-- ===== GALILEO構成：入塾・学習相談カード ===== -->
+<div class="gl-consult">
+  <div class="gl-card">
+    <h2>入塾・学習相談はこちら</h2>
+    <p>オンライン・全国対応／返信は原則24時間以内</p>
+    <div class="gl-tiles">
+      <a class="gl-tile" href="contact.html?kind=doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>資料請求</a>
+      <a class="gl-tile" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>無料体験・面談</a>
+      <a class="gl-tile" href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg>合格実績を見る</a>
+    </div>
+  </div>
+</div>
 
 <!-- ===== MEDIA COVERAGE BAND（新R25 掲載） ===== -->
 <div class="media-band">
