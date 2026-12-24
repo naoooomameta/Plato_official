@@ -7,7 +7,7 @@
 <title>プラトン | 文系の大学受験専門塾</title>
 <link rel="preload" as="image" href="img/slider-a-pc.jpg" media="(min-width:769px)">
 <link rel="preload" as="image" href="img/slider-a-sp.jpg" media="(max-width:768px)">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Kaisei+Opti:wght@400;700&family=Yusei+Magic&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&family=Kaisei+Opti:wght@400;700&family=Yusei+Magic&display=swap" rel="stylesheet">
 
 <!-- Meta Pixel Code -->
 <script>
@@ -193,27 +193,49 @@ nav{background:var(--red);}
 .hs-dots button.on{background:var(--red);}
 @media(max-width:768px){.hs{aspect-ratio:2.03/1;}}
 @media(prefers-reduced-motion:reduce){.hs-slide{transition:none;}}
-/* 括弧つき見出し・先輩の声ピル・相談カード */
-.gl-lead{background:#fff;padding:28px 4vw 8px;}
-.gl-bracket{position:relative;max-width:760px;margin:0 auto;text-align:center;padding:30px 28px;}
-.gl-bracket:before,.gl-bracket:after{content:"";position:absolute;top:0;bottom:0;width:22px;border:3px solid var(--red);}
+/* 括弧つき見出し・先輩の声ピル・相談カード（文字サイズはガリレオのトップに合わせる） */
+.gl-lead{background:#fff;padding:28px 24px 8px;}
+.gl-bracket{position:relative;max-width:960px;margin:0 auto;text-align:center;padding:22px 56px;font-weight:800;}
+.gl-bracket:before,.gl-bracket:after{content:"";position:absolute;top:0;bottom:0;width:34px;border:2px solid var(--red);}
 .gl-bracket:before{left:0;border-right:0;}.gl-bracket:after{right:0;border-left:0;}
-.gl-bracket p{font-size:1.05rem;color:var(--red);font-weight:700;}
-.gl-bracket h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:1.7rem;line-height:1.5;color:var(--dark);margin:4px 0;}
+.gl-bracket span{display:inline-block;}
+.gl-bracket p{font-size:30px;line-height:1.6;color:var(--red);}
+.gl-bracket h2{font-size:37px;font-weight:800;line-height:1.6;color:var(--dark);margin:2px 0;}
 .gl-bracket h2 span{background:linear-gradient(transparent 62%,#ecc9d3 62%);}
-.gl-bracket .gl-ach{color:#8a6a14;font-weight:700;font-size:1.05rem;}
-.gl-bracket .gl-ach b{color:var(--red);font-size:1.3em;}
-.gl-pill{display:block;width:max-content;max-width:92%;margin:22px auto 8px;background:var(--red);color:#fff;font-weight:700;font-size:1.05rem;padding:12px 34px;border-radius:40px;text-align:center;}
+.gl-bracket .gl-ach{color:#8a6a14;font-size:27px;line-height:1.6;margin-top:6px;}
+.gl-bracket .gl-ach b{color:var(--red);font-size:1.25em;font-weight:800;}
+.gl-sl{font-style:normal;}
+.gl-pill{display:block;max-width:880px;margin:36px auto 8px;background:var(--red);color:#fff;font-weight:800;font-size:26px;line-height:1.5;padding:15px 28px;border-radius:60px;text-align:center;}
+.gl-pill span{display:inline-block;}
 .gl-pill:hover{background:var(--dark);}
-.gl-consult{background:var(--cream);padding:28px 4vw 36px;}
-.gl-card{max-width:960px;margin:0 auto;background:#fff;border:2px solid var(--pale);border-radius:14px;box-shadow:var(--sh);padding:28px 24px;text-align:center;}
-.gl-card h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:1.5rem;color:var(--red);}
-.gl-card p{font-size:.85rem;color:var(--txt2);margin:4px 0 18px;}
+.gl-consult{background:var(--cream);padding:28px 24px 36px;}
+.gl-card{max-width:1032px;margin:0 auto;background:#fff;border:2px solid var(--pale);border-radius:14px;box-shadow:var(--sh);padding:28px 24px;text-align:center;}
+.gl-card h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;font-size:24px;line-height:1.4;color:var(--red);}
+.gl-card p{font-size:13.6px;color:var(--txt2);margin:4px 0 18px;}
 .gl-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-.gl-tile{background:var(--pale);border-bottom:4px solid var(--red);border-radius:10px;padding:18px 8px;font-weight:700;color:var(--red);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s;}
+.gl-tile{background:var(--pale);border-bottom:4px solid var(--red);border-radius:10px;padding:18px 8px;font-size:17px;font-weight:800;color:var(--red);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s;}
 .gl-tile:hover{transform:translateY(-2px);}
 .gl-tile svg{width:30px;height:30px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-@media(max-width:768px){.gl-bracket h2{font-size:1.2rem;}.gl-bracket p{font-size:.85rem;}.gl-bracket .gl-ach{font-size:.76rem;}.gl-pill{font-size:.78rem;padding:11px 14px;}.gl-tiles{grid-template-columns:1fr;}.gl-card h2{font-size:1.25rem;}}
+@media(max-width:768px){
+  .gl-lead{padding:26px 16px 8px;}
+  .gl-bracket{padding:14px 22px;}
+  .gl-bracket:before,.gl-bracket:after{width:22px;}
+  .gl-bracket p{font-size:17px;}
+  .gl-bracket h2{font-size:22px;}
+  .gl-bracket .gl-ach{font-size:15px;}
+  .gl-pill{font-size:15px;padding:12px 18px;margin-top:26px;}
+  .gl-consult{padding:28px 16px 36px;}
+  .gl-card{padding:20px 12px 12px;}
+  .gl-card h2{font-size:20px;}
+  .gl-card p{margin-bottom:14px;}
+  .gl-card p span{display:inline-block;}
+  .gl-tiles{grid-template-columns:1fr 1fr;gap:10px;}
+  .gl-tile{font-size:15px;padding:13px 4px;gap:6px;white-space:nowrap;}
+  .gl-tile svg{width:24px;height:24px;}
+  .gl-tile:last-child{grid-column:1/-1;flex-direction:row;justify-content:center;}
+}
+@media(max-width:860px){.gl-bracket .gl-ach>span{display:block;}.gl-sl{display:none;}}
+@media(max-width:350px){.gl-tile{font-size:13px;}}
 .visually-hidden{
   position:absolute;width:1px;height:1px;
   padding:0;margin:-1px;overflow:hidden;
@@ -2083,18 +2105,18 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
 <!-- ===== GALILEO構成：囲み見出し／先輩の声ピル ===== -->
 <div class="gl-lead">
   <div class="gl-bracket">
-    <p>文系受験生の「家での勉強」を変える</p>
-    <h2><span>毎日課題×個別指導の文系専門塾</span></h2>
-    <div class="gl-ach">指導歴<b>7年</b>／累計<b>200名</b>を指導／志望校合格へ伴走</div>
+    <p><span>文系受験生の</span><span>「家での勉強」を変える</span></p>
+    <h2><span>毎日課題×個別指導の</span><span>文系専門塾</span></h2>
+    <div class="gl-ach"><span>指導歴<b>7年</b>／累計<b>200名</b>を指導</span><span><i class="gl-sl">／</i>志望校合格へ伴走</span></div>
   </div>
-  <a class="gl-pill" href="#voices">プラトンで志望校に合格した先輩の声をご紹介！</a>
+  <a class="gl-pill" href="#voices"><span>プラトンで志望校に合格した</span><span>先輩の声をご紹介！</span></a>
 </div>
 
 <!-- ===== GALILEO構成：入塾・学習相談カード ===== -->
 <div class="gl-consult">
   <div class="gl-card">
     <h2>入塾・学習相談はこちら</h2>
-    <p>オンライン・全国対応／返信は原則24時間以内</p>
+    <p>オンライン・全国対応／<span>返信は原則24時間以内</span></p>
     <div class="gl-tiles">
       <a class="gl-tile" href="contact.html?kind=doc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>資料請求</a>
       <a class="gl-tile" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>無料体験・面談</a>
