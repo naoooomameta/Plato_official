@@ -187,6 +187,12 @@ nav{background:var(--red);}
 .hs-slide.on{opacity:1;pointer-events:auto;}
 .hs-slide picture,.hs-slide img{display:block;width:100%;height:100%;}
 .hs-slide img{object-fit:cover;}
+/* 画像の上に重ねる年数（毎年自動更新）。位置と大きさは画像に対する割合 */
+/* 数字と「年の指導実績」だけを収めた Noto Serif JP Bold（SIL OFL） */
+@font-face{font-family:'PlatoYears';src:url('fonts/years-serif-bold.woff2') format('woff2');font-weight:700;font-display:swap;}
+.hs-slide{container-type:inline-size;}
+.hs-years{position:absolute;left:69.22%;top:77.9%;transform:translate(-50%,-50%);white-space:nowrap;font-family:'PlatoYears',serif;font-weight:700;font-size:2.11cqw;line-height:1;color:#80102f;}
+@media(max-width:768px){.hs-years{left:54.55%;top:77.9%;font-size:3.1cqw;}}
 .hs-dots{display:flex;justify-content:center;gap:10px;padding:12px 0 4px;background:#fff;}
 .hs-dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--bdr);cursor:pointer;padding:0;}
 .hs-dots button.on{background:var(--red);}
@@ -1149,6 +1155,10 @@ i[data-lucide]{display:inline-flex;align-items:center;vertical-align:middle;}
   animation:profileSpin .8s linear infinite;
 }
 .profile-modal-content.loading img{opacity:0;}
+.profile-modal-content{container-type:inline-size;}
+.profile-modal-content.loading .profile-years{display:none;}
+.profile-years{position:absolute;left:19.4%;top:36.15%;transform:translateY(-50%);white-space:nowrap;font-family:'Kaisei Opti',serif;font-weight:700;font-size:1.85cqw;line-height:1;letter-spacing:.04em;color:#0d1c55;pointer-events:none;}
+.profile-years[hidden]{display:none;}
 @keyframes profileSpin{to{transform:rotate(360deg);}}
 .profile-modal-content img{
   display:block;width:100%;height:auto;border-radius:10px;background:#fff;
@@ -2065,7 +2075,7 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
   <h1 class="visually-hidden">プラトン｜文系の大学受験専門塾 - 毎日課題で合格まで管理する</h1>
   <div class="hs" id="hs" aria-roledescription="carousel" aria-label="プラトンの特長">
     <div class="hs-slide on"><picture><source media="(max-width:768px)" srcset="img/slider-a-sp.jpg"><img src="img/slider-a-pc.jpg" alt="毎日課題で、合格まで管理する。文系受験生の自宅学習を習慣化し、志望校合格まで伴走します。" width="1800" height="600" fetchpriority="high" decoding="async"></picture></div>
-    <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-b-sp.jpg"><img src="img/slider-b-pc.jpg" alt="文系の合格を、最短距離で。一橋・北大・早稲田・上智を目指す文系受験生のための、毎日課題×個別指導。" width="1800" height="600" loading="lazy" decoding="async"></picture></div>
+    <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-b-sp-ny.jpg"><img src="img/slider-b-pc-ny.jpg" alt="文系の合格を、最短距離で。一橋・北大・早稲田・上智を目指す文系受験生のための、毎日課題×個別指導。" width="1800" height="600" loading="lazy" decoding="async"></picture><span class="hs-years"><span data-years="7">7</span>年の指導実績</span></div>
     <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-c-sp.jpg"><img src="img/slider-c-pc.jpg" alt="どこにいても、文系の個別指導。全国対応のオンライン指導で、自宅学習まで一人ひとりに最適化します。" width="1800" height="600" loading="lazy" decoding="async"></picture></div>
     <div class="hs-slide"><picture><source media="(max-width:768px)" srcset="img/slider-d-sp.jpg"><img src="img/slider-d-pc.jpg" alt="家で勉強できない受験生を、変える。塾に行くだけで終わらせない。毎日の家庭学習を徹底管理します。" width="1800" height="600" loading="lazy" decoding="async"></picture></div>
   </div>
@@ -2084,7 +2094,7 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
   <div class="gl-bracket">
     <p>文系受験生の「家での勉強」を変える</p>
     <h2><span>毎日課題×個別指導の文系専門塾</span></h2>
-    <div class="gl-ach">指導歴<b>7年</b>／累計<b>200名</b>を指導／志望校合格へ伴走</div>
+    <div class="gl-ach">指導歴<b><span data-years="7">7</span>年</b>／累計<b>200名</b>を指導／志望校合格へ伴走</div>
   </div>
   <a class="gl-pill" href="#voices">プラトンで志望校に合格した先輩の声をご紹介！</a>
 </div>
@@ -2152,7 +2162,7 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
 <div class="stats">
   <div class="stats-inner">
     <div class="stat"><span class="stat-n">200<small style="font-size:.9rem">名</small></span><span class="stat-l">累計指導生徒数</span></div>
-    <div class="stat"><span class="stat-n">7<small style="font-size:.9rem">年</small></span><span class="stat-l">文系受験指導の実績</span></div>
+    <div class="stat"><span class="stat-n"><span data-years="7">7</span><small style="font-size:.9rem">年</small></span><span class="stat-l">文系受験指導の実績</span></div>
     <div class="stat" style="background:rgba(232,176,160,.08);border-radius:8px;"><span class="stat-n">90<small style="font-size:.9rem">%+</small></span><span class="stat-l" style="opacity:1;color:#e8b0a0;font-weight:700;font-size:.72rem;line-height:1.5;">文系受験生<br>志望校合格率</span></div>
     <div class="stat"><span class="stat-n">毎日課題</span><span class="stat-l">全員に専用の毎日課題を設計</span></div>
   </div>
@@ -2780,6 +2790,7 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
   <button type="button" class="survey-modal-close" aria-label="閉じる">&times;</button>
   <div class="profile-modal-content">
     <img id="profileModalImg" alt="" decoding="async" width="935" height="1683">
+    <span class="profile-years" id="profileModalYears" hidden></span>
   </div>
 </div>
 
@@ -3384,7 +3395,7 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
   const PROFILES = {
     sano: { src: 'img/sano-profile', label: '代表 佐野翼 プロフィール', alt: 'プラトン創業者・代表 佐野翼のプロフィール：専門性・世界観を重視した文系指導、創業者インタビュー、創業初年度の合格実績（2023年度合格者5名：一橋大学 経済学部・社会学部、北海道大学 文学部、早稲田大学 政治経済学部、上智大学 外国語学部）、書籍『大学受験は「毎日」で決まる』紹介、生徒・保護者の皆さまへのメッセージ' },
     yonaha: { src: 'img/yonaha-profile', label: '與那覇あかり先生 プロフィール', alt: 'プラトン講師 與那覇あかり先生のプロフィール：担当科目は国語・英語。海上保安庁での約5年間の経験、指導で大切にしていること（一人ひとりに寄り添う指導・小さな目標の積み重ね・学んだ経験を生かしたサポート・安心して話せる環境づくり）、これまでの歩み、インタビュー' },
-    kanno: { src: 'img/kanno-profile', label: '菅野温先生 プロフィール', alt: '文系の大学受験専門塾プラトン講師・理系の大学受験専門塾ガリレオ塾長 菅野温先生のプロフィール：「本気の努力を、合格という未来につなげる。」担当科目は数学・英語・物理・化学。早稲田大学先進理工学部卒、指導歴14年（東京大学理科二類や医学部医学科などの難関大志望から基礎学力に不安のある生徒まで指導）。主な合格実績は東京大学・横浜市立大学・京都府立医科大学ほか。講師インタビュー（Q1〜Q7）、受験生・保護者へのメッセージ' },
+    kanno: { src: 'img/kanno-profile-ny', years: 14, label: '菅野温先生 プロフィール', alt: '文系の大学受験専門塾プラトン講師・理系の大学受験専門塾ガリレオ塾長 菅野温先生のプロフィール：「本気の努力を、合格という未来につなげる。」担当科目は数学・英語・物理・化学。早稲田大学先進理工学部卒、指導歴14年（東京大学理科二類や医学部医学科などの難関大志望から基礎学力に不安のある生徒まで指導）。主な合格実績は東京大学・横浜市立大学・京都府立医科大学ほか。講師インタビュー（Q1〜Q7）、受験生・保護者へのメッセージ' },
     yoshioka: { src: 'img/yoshioka-profile', label: '専任アドバイザー 吉岡彩 プロフィール', alt: 'プラトン専任アドバイザー 吉岡彩のプロフィール：役割は広報・受験サポート・保護者サポート。大切にしていること（一人ひとりの状況や気持ちを理解し、前向きに努力を続けられる環境づくり）、発信テーマ（大学受験情報・保護者向けのヒント・学習習慣・小さな成長の見つけ方）、強み（受験経験をふまえた共感・わかりやすい発信・寄り添う姿勢）' }
   };
   const cache = {};
@@ -3409,7 +3420,10 @@ footer{background:var(--dark);padding:2.5rem 4vw 1.2rem;}
       img.src = url;
     }
     if(img.complete && img.naturalWidth) box.classList.remove('loading');
-    img.alt = p.alt;
+    const years = p.years ? (window.teachingYears ? window.teachingYears(p.years) : p.years) : 0;
+    img.alt = years ? p.alt.replace(/指導歴\d+年/, '指導歴' + years + '年') : p.alt;
+    const yearsEl = document.getElementById('profileModalYears');
+    yearsEl.hidden = !years; yearsEl.textContent = years ? years + '年' : '';
     modal.setAttribute('aria-label', p.label);
     lastFocus = document.activeElement; modal.hidden = false; modal.scrollTop = 0; document.body.style.overflow = 'hidden'; closeBtn.focus(); };
   const close = () => { modal.hidden = true; document.body.style.overflow = ''; if(lastFocus && lastFocus.focus) lastFocus.focus(); };
@@ -4232,5 +4246,6 @@ btn.addEventListener('click',function(){bkOpenD();bindCalNav();showCalLoading();
 })();
 </script>
 
+<script src="js/teaching-years.js"></script>
 </body>
 </html>
