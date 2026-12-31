@@ -13,3 +13,16 @@
   for = "/img/*-profile.*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# お試しコースは販売終了（2026-12-31）。旧ページはトップへ転送
+[[redirects]]
+  from = "/news-otameshi"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/news-otameshi/*"
+  to = "/"
+  status = 301
+  force = true
